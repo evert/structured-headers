@@ -115,8 +115,46 @@ export function serializeInteger(input: number): string {
   return input.toString();
 }
 
+/**
+ * Rounds to 3 fractional digits, with ties to even, working on the shortest
+ * decimal form of the number rather than on its exact binary value.
+ *
+ * toFixed() would round 0.0025 up (the double is slightly above) and always
+ * breaks ties upwards.
+ */
+function roundDecimal(input: number): string {
+  const abs = Math.abs(input);
+  if (abs >= 1e21) {
+    // Too many digits anyway, serializeDecimal() rejects it.
+    return input.toFixed(3);
+  }
+  const text = abs.toString();
+  if (text.includes('e')) {
+    // Smaller than 1e-6, so it rounds to zero.
+    return '0.000';
+  }
+  const [whole, fraction = ''] = text.split('.');
+  if (whole.length > 12) {
+    return whole + '.000';
+  }
+  // At most 15 digits, so this is exact.
+  let scaled = Number(whole + fraction.slice(0, 3).padEnd(3, '0'));
+  const rest = fraction.slice(3);
+  if (rest !== '') {
+    const aboveHalf = rest[0] > '5' || (rest[0] === '5' && /[1-9]/.test(rest.slice(1)));
+    const tie = rest[0] === '5' && !aboveHalf;
+    if (aboveHalf || (tie && scaled % 2 === 1)) {
+      scaled += 1;
+    }
+  }
+  const digits = scaled.toString().padStart(4, '0');
+  // A negative number that rounds to zero is written without a sign.
+  const sign = input < 0 && scaled !== 0 ? '-' : '';
+  return sign + digits.slice(0, -3) + '.' + digits.slice(-3);
+}
+
 export function serializeDecimal(input: number): string {
-  const out = input.toFixed(3).replace(/0+$/, '');
+  const out = roundDecimal(input).replace(/0+$/, '');
   const signifantDigits = out.split('.')[0].replace('-', '').length;
 
   if (signifantDigits > 12) {
