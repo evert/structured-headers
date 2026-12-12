@@ -103,10 +103,23 @@ describe('serializer shorthands', () => {
 
     it('should keep a fractional digit when a decimal rounds to a whole number', () => {
 
-      for (const [input, expected] of [[1.0001, '1.0'], [9.9999, '10.0'], [-0.0001, '-0.0']]) {
+      for (const [input, expected] of [[1.0001, '1.0'], [9.9999, '10.0'], [-0.0001, '0.0']]) {
         const str = serializeItem(input);
         assert.equal(str, expected);
         assert.deepEqual(parseItem(str), [Number(expected), new Map()]);
+      }
+
+    });
+
+    it('should round decimals to three digits with ties to even', () => {
+
+      for (const [input, expected] of [
+        [0.0015, '0.002'], [0.0025, '0.002'], [-0.0015, '-0.002'], [-0.0025, '-0.002'],
+        [0.5015, '0.502'], [-0.5015, '-0.502'], [0.5035, '0.504'], [2.0005, '2.0'],
+        [9.9995, '10.0'], [-0.0005, '0.0'], [-0.0001, '0.0'], [1e-7, '0.0'],
+        [0.0006, '0.001'], [999999999999.999, '999999999999.999'],
+      ]) {
+        assert.equal(serializeItem(input), expected, String(input));
       }
 
     });
