@@ -14,6 +14,8 @@ ChangeLog
   `SerializeError` instead of producing invalid decimals. (@driftwright)
 * Parsing a Display String now fails on characters above U+00FF. Before, they
   were cut down to their low byte, so `%"Ł"` parsed as `A`. (@bardrop)
+* Dates followed by parameters or by more list or dictionary members, such as
+  `@1659578233;a=1` or `a=@1659578233, b=2`, failed to parse. (@wleeaf)
 
 
 2.1.1 (2026-10-10)
