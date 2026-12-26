@@ -293,8 +293,6 @@ export default class Parser {
       if (char === '"') {
         const textDecoder = new TextDecoder('utf-8', {
           fatal: true,
-          // A leading U+FEFF is part of the value, not a byte order mark.
-          ignoreBOM: true,
         });
         try {
           return new DisplayString(textDecoder.decode(new Uint8Array(result)));
