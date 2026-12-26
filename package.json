@@ -15,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/evert/structured-header.git"
+    "url": "git+ssh://git@github.com/evert/structured-headers.git"
   },
   "keywords": [
     "http",
@@ -29,7 +29,7 @@
   "author": "Evert Pot <me@evertpot.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/evert/structured-header/issues"
+    "url": "https://github.com/evert/structured-headers/issues"
   },
   "files": [
     "src/",
@@ -37,7 +37,7 @@
     "cjs/",
     "LICENSE"
   ],
-  "homepage": "https://github.com/evert/structured-header#readme",
+  "homepage": "https://github.com/evert/structured-headers#readme",
   "devDependencies": {
     "@types/node": "^18.19.10",
     "base32-decode": "^1.0.0",

@@ -35,13 +35,18 @@ jobs:
     name: Publish to npm
     needs: [build, lint]
     runs-on: ubuntu-latest
+    # Uses npm trusted publishing (OIDC), so no npm token is needed.
+    # See https://docs.npmjs.com/trusted-publishers
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
-          node-version: 18
+          # Trusted publishing needs npm 11.5.1 or newer
+          node-version: 26
           registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
       - run: npm ci
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
