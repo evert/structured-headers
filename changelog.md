@@ -12,6 +12,8 @@ ChangeLog
   (@driftwright)
 * Non-finite numbers (`NaN`, `Infinity`, `-Infinity`) now throw
   `SerializeError` instead of producing invalid decimals. (@driftwright)
+* Parsing a Display String now fails on characters above U+00FF. Before, they
+  were cut down to their low byte, so `%"Ł"` parsed as `A`. (@bardrop)
 
 
 2.1.1 (2026-10-10)

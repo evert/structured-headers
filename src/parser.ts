@@ -271,10 +271,7 @@ export default class Parser {
 
     while (!this.eof()) {
       const char = this.getChar();
-      if (
-        char.charCodeAt(0) <= 0x1f ||
-        (char.charCodeAt(0) >= 0x7f && char.charCodeAt(0) <= 0xff)
-      ) {
+      if (char.charCodeAt(0) <= 0x1f || char.charCodeAt(0) >= 0x7f) {
         throw new ParseError(
           this.pos,
           'Invalid char found in DisplayString. Did you forget to escape?',
