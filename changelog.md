@@ -1,7 +1,7 @@
 ChangeLog
 =========
 
-2.1.2 (????-??-??)
+2.1.2 (2026-12-26)
 ------------------
 
 * Decimals are now rounded to three fractional digits with ties to even, on
