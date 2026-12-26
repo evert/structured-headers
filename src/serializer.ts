@@ -154,6 +154,9 @@ function roundDecimal(input: number): string {
 }
 
 export function serializeDecimal(input: number): string {
+  if (!Number.isFinite(input)) {
+    throw new SerializeError('Non-finite numbers cannot be serialized as decimals');
+  }
   const out = roundDecimal(input).replace(/0+$/, '');
   const signifantDigits = out.split('.')[0].replace('-', '').length;
 

@@ -1,5 +1,6 @@
 import {
   parseItem,
+  serializeDecimal,
   serializeDictionary,
   serializeItem,
   SerializeError
@@ -120,6 +121,15 @@ describe('serializer shorthands', () => {
         [0.0006, '0.001'], [999999999999.999, '999999999999.999'],
       ]) {
         assert.equal(serializeItem(input), expected, String(input));
+      }
+
+    });
+
+    it('should throw SerializeError for non-finite numbers', () => {
+
+      for (const input of [NaN, Infinity, -Infinity]) {
+        assert.throws(() => serializeItem(input), SerializeError);
+        assert.throws(() => serializeDecimal(input), SerializeError);
       }
 
     });

@@ -8,6 +8,8 @@ Unreleased
   their decimal value, as in RFC 9651 section 4.1.5. `0.0025` serializes as
   `0.002` and `2.0005` as `2.0`; before, ties were always rounded up.
 * A negative decimal that rounds to zero is serialized as `0.0`, not `-0.0`.
+* Non-finite numbers (`NaN`, `Infinity`, `-Infinity`) now throw
+  `SerializeError` instead of producing invalid decimals.
 
 2.1.1 (2026-10-10)
 ------------------
