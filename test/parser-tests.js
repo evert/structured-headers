@@ -55,6 +55,18 @@ describe('parser', () => {
 
     });
 
+    it('should reject dates outside of the range of a JavaScript Date', () => {
+
+      // The largest and smallest value a Date can hold.
+      assert.deepStrictEqual(parseItem('@8640000000000')[0], new Date(8.64e15));
+      assert.deepStrictEqual(parseItem('@-8640000000000')[0], new Date(-8.64e15));
+
+      for (const input of ['@8640000000001', '@-8640000000001', '@999999999999999']) {
+        assert.throws(() => parseItem(input), ParseError, input);
+      }
+
+    });
+
   });
 
   describe('Display Strings', () => {

@@ -371,7 +371,11 @@ export default class Parser {
       throw new ParseError(start, 'A date must be an integer');
     }
 
-    return new Date(seconds * 1000);
+    const date = new Date(seconds * 1000);
+    if (Number.isNaN(date.getTime())) {
+      throw new ParseError(start, 'The date is outside of the range supported by Date');
+    }
+    return date;
   }
 
   private parseKey(): string {

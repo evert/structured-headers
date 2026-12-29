@@ -134,6 +134,12 @@ describe('serializer shorthands', () => {
 
     });
 
+    it('should throw SerializeError for an invalid Date', () => {
+
+      assert.throws(() => serializeItem(new Date('invalid')), SerializeError);
+
+    });
+
     it('should error when passing a type that\'s not recognized', () => {
 
       let caught = false;

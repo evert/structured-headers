@@ -1,6 +1,16 @@
 ChangeLog
 =========
 
+2.1.3 (????-??-??)
+------------------
+
+* Serializing an invalid `Date` now throws `SerializeError` instead of
+  producing `@NaN`. (@FranciscoCascalheira)
+* Parsing a Date that JavaScript cannot represent, such as `@999999999999999`,
+  now throws `ParseError` instead of returning an invalid `Date`.
+  (@FranciscoCascalheira)
+
+
 2.1.2 (2026-12-26)
 ------------------
 
