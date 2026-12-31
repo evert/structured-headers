@@ -189,12 +189,6 @@ function makeSerializeTest(test) {
     'missing parameter value parameterised list',
     'missing terminal parameter value parameterised list',
 
-    // Structured headers dictates that rounding should go towards the nearest
-    // even number if the distance is identical.
-    // This has not been implemented yet.
-    'round positive even decimal - serialize',
-    'round negative even decimal - serialize',
-    'decimal round up to integer part - serialize',
   ];
 
   if (!test.expected) {
