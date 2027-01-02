@@ -207,7 +207,11 @@ export function serializeToken(input: Token): string {
 }
 
 export function serializeDate(input: Date): string {
-  return '@' + Math.floor(input.getTime() / 1000);
+  const seconds = Math.floor(input.getTime() / 1000);
+  if (Number.isNaN(seconds)) {
+    throw new SerializeError('An invalid Date cannot be serialized');
+  }
+  return '@' + seconds;
 }
 
 export function serializeParameters(input: Parameters): string {
