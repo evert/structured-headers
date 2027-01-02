@@ -18,28 +18,12 @@ Compatibility
 This package has 2805 unittests, the vast majority are supplied from the
 official [HTTP WG test suite][2].
 
-However, there are 2 differences in the serializer:
-
-1. Javascript can't differentiate between `1.0` and `1`. As a result we're
-   skipping the tests that require a serialiation output of `1.0`.
-2. Javascript rounds slightly different from the spec. The tests suggest that
-   `0.0025` should round to the nearest event number (`0.002`), but Javascript
-   rounds to `0.003`.
-
-No fix is planned for #1, because there's no reasonably way to fix this
+However, there is 1 difference in the serializer: Javascript can't differentiate between
+`1.0` and `1`. As a result we're skipping the tests that require a serialiation output of
+`1.0`. No fix is planned for this, because there's no reasonably way to fix this
 without wrapping every number in a custom class, and this will negatively
 impact the developer experience. We do intend to fix #2 in the future with a
 custom rounding algorithm.
-
-This library emits and expects the _exact_ data structures as they are
-suggested by the RFC. The result of this is that the returned types can be
-a bit complex.
-
-In the future we intend to loosen the required types for the serializer, and
-add new helper functions that give you simpler structures _if_ you don't need
-certain features for a header (such as `Parameters`).
-
-Let us know what you would like to see here!
 
 Installation
 ------------
